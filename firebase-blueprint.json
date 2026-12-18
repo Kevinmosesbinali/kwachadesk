@@ -1,0 +1,460 @@
+{
+  "entities": {
+    "Shop": {
+      "title": "Shop",
+      "description": "Malawian retail or wholesale shop configuration owned by a verified user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "shopName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "businessType": {
+          "type": "string",
+          "enum": ["retail", "hardware", "agro", "pharmacy", "wholesale"]
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "tpin": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "vatEnabled": {
+          "type": "boolean"
+        },
+        "airtelMerchantCode": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "mpambaMerchantCode": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "shopName",
+        "businessType",
+        "city",
+        "phone",
+        "tpin",
+        "vatEnabled",
+        "airtelMerchantCode",
+        "mpambaMerchantCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory item priced in Malawian Kwacha (MWK).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "costPriceMwk": {
+          "type": "number"
+        },
+        "sellPriceMwk": {
+          "type": "number"
+        },
+        "stockQty": {
+          "type": "number"
+        },
+        "reorderLevel": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "sku",
+        "name",
+        "category",
+        "unit",
+        "costPriceMwk",
+        "sellPriceMwk",
+        "stockQty",
+        "reorderLevel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer credit (Ngongole) account with +265 phone contact.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "creditLimitMwk": {
+          "type": "number"
+        },
+        "balanceOwedMwk": {
+          "type": "number"
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "status": {
+          "type": "string",
+          "enum": ["clear", "owing", "overdue"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "fullName",
+        "phone",
+        "location",
+        "creditLimitMwk",
+        "balanceOwedMwk",
+        "dueDate",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "Completed or voided POS sale transaction in MWK.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "receiptNo": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cash", "airtel_money", "tnm_mpamba", "mo626_bank", "ngongole_credit"]
+        },
+        "paymentRef": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "customerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "subtotalMwk": {
+          "type": "number"
+        },
+        "discountMwk": {
+          "type": "number"
+        },
+        "vatMwk": {
+          "type": "number"
+        },
+        "totalMwk": {
+          "type": "number"
+        },
+        "profitMwk": {
+          "type": "number"
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "itemsSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "voided"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "receiptNo",
+        "paymentMethod",
+        "paymentRef",
+        "customerId",
+        "customerName",
+        "subtotalMwk",
+        "discountMwk",
+        "vatMwk",
+        "totalMwk",
+        "profitMwk",
+        "itemCount",
+        "itemsSummary",
+        "status",
+        "createdAt"
+      ]
+    },
+    "CreditEntry": {
+      "title": "CreditEntry",
+      "description": "Ngongole credit issuance or repayment record.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "entryType": {
+          "type": "string",
+          "enum": ["credit_sale", "repayment"]
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["cash", "airtel_money", "tnm_mpamba", "mo626_bank", "ngongole_credit"]
+        },
+        "reference": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "amountMwk": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "customerId",
+        "customerName",
+        "entryType",
+        "channel",
+        "reference",
+        "amountMwk",
+        "note",
+        "createdAt"
+      ]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Shop operating payout such as ESCOM power units or transport.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": ["escom_power", "transport", "stock_purchase", "wages", "rent", "other"]
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["cash", "airtel_money", "tnm_mpamba", "mo626_bank"]
+        },
+        "amountMwk": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "category",
+        "channel",
+        "amountMwk",
+        "createdAt"
+      ]
+    },
+    "Cashup": {
+      "title": "Cashup",
+      "description": "End-of-day drawer reconciliation record.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "shiftDate": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "expectedCashMwk": {
+          "type": "number"
+        },
+        "countedCashMwk": {
+          "type": "number"
+        },
+        "varianceMwk": {
+          "type": "number"
+        },
+        "mobileMoneyTotalMwk": {
+          "type": "number"
+        },
+        "bankTotalMwk": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "shiftDate",
+        "expectedCashMwk",
+        "countedCashMwk",
+        "varianceMwk",
+        "mobileMoneyTotalMwk",
+        "bankTotalMwk",
+        "notes",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/shops/{shopId}": {
+      "schema": { "$ref": "#/entities/Shop" },
+      "description": "Top-level shop profile owned by the authenticated merchant."
+    },
+    "/shops/{shopId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Inventory catalog belonging to the shop."
+    },
+    "/shops/{shopId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer credit (Ngongole) accounts belonging to the shop."
+    },
+    "/shops/{shopId}/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/Sale" },
+      "description": "Point-of-sale transactions belonging to the shop."
+    },
+    "/shops/{shopId}/creditEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/CreditEntry" },
+      "description": "Credit issuances and repayments for Ngongole customers."
+    },
+    "/shops/{shopId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Daily shop payouts and operating expenses."
+    },
+    "/shops/{shopId}/cashups/{cashupId}": {
+      "schema": { "$ref": "#/entities/Cashup" },
+      "description": "Daily shift cash-up reconciliation closures."
+    }
+  }
+}
